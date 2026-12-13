@@ -315,7 +315,7 @@ function estrela(c, x, y, r, rot) {
 
 /* ===================== Fotos dos personagens ===================== */
 const FOTOS = {};
-for (const [id, arq] of [['gui', 'gui.jpg'], ['lucas', 'lucas.jpg']]) {
+for (const [id, arq] of [['gui', 'gui.jpg'], ['lucas', 'lucas.jpg'], ['rafaela', 'rafaela.png']]) {
   const im = new Image(); FOTOS[id] = { im, ok: false };
   im.onload = () => { FOTOS[id].ok = true; atualizarCartaFoto(id); }; im.src = arq;
 }
@@ -329,7 +329,12 @@ function retratoGui(c, x, y, r, id = persId) {
   const ga = c.createLinearGradient(x, y - r, x, y + r); ga.addColorStop(0, '#ffe08a'); ga.addColorStop(1, '#e8962a');
   c.fillStyle = ga; circ(c, x, y, r * 1.12); c.fill();
   c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.clip();
-  if (FOTOS[id] && FOTOS[id].ok) c.drawImage(FOTOS[id].im, x - r, y - r, r * 2, r * 2);
+  if (FOTOS[id] && FOTOS[id].ok) {
+    // recorta um quadrado (foto alta: pega a parte de cima, onde fica o rosto)
+    const im = FOTOS[id].im, lado = Math.min(im.width, im.height);
+    const sx = (im.width - lado) / 2, sy = Math.max(0, (im.height - lado) * .15);
+    c.drawImage(im, sx, sy, lado, lado, x - r, y - r, r * 2, r * 2);
+  }
   else { c.fillStyle = id === 'rafaela' ? '#ffd6ec' : id === 'lucas' ? '#bfe8ff' : '#8fd0ff'; c.fillRect(x - r, y - r, r * 2, r * 2); desenharCabecaGui(c, x - r * .05, y + r * .22, r * .62, 1, PERSONAGENS[id]); }
   c.fillStyle = 'rgba(255,255,255,.25)'; elipse(c, x - r * .3, y - r * .6, r * .55, r * .22, -.4); c.fill();
   c.restore();
@@ -1395,7 +1400,7 @@ function membro(c, x, y, a1, l1, a2, l2, w, corM) {
 const PERSONAGENS = {
   gui: { nome: 'Gui', nomeCompleto: 'Guilherme', estilo: 'lado', pele: '#f4cdaa', peleS: '#d9a07c', cabelo: '#3e2718', cabeloL: '#6e4a32', camisa: '#e3262b', camisaS: '#a3121a', calca: '#3d5f9e', tenis: '#f6f6f8', jato: '#ff8a2a', linha: '#2a1c14' },
   lucas: { nome: 'Lucas', nomeCompleto: 'Lucas', estilo: 'espetado', barba: true, pele: '#f2c9a6', peleS: '#d39a76', cabelo: '#3a2416', cabeloL: '#6a4630', camisa: '#2f74d8', camisaS: '#1b4a9a', calca: '#3c5a40', tenis: '#f6f6f8', jato: '#2fd0a0', linha: '#2a1c14' },
-  rafaela: { nome: 'Rafaela', nomeCompleto: 'Rafaela', estilo: 'rabo', pele: '#f6d2b2', peleS: '#dca784', cabelo: '#5a3420', cabeloL: '#8f5d3a', camisa: '#9b59d6', camisaS: '#6a3aa0', calca: '#2e3a5a', tenis: '#ffffff', jato: '#ff6fae', laco: '#ff6fae', linha: '#2a1c14' }
+  rafaela: { nome: 'Rafaela', nomeCompleto: 'Rafaela', estilo: 'rabo', pele: '#f6d2b2', peleS: '#dca784', cabelo: '#2a1812', cabeloL: '#4e3226', camisa: '#9b59d6', camisaS: '#6a3aa0', calca: '#2e3a5a', tenis: '#ffffff', jato: '#ff6fae', laco: '#ff6fae', linha: '#2a1c14' }
 };
 let persId = PERSONAGENS[lerLS('gui_dino_pers')] ? lerLS('gui_dino_pers') : 'gui';
 let GC = PERSONAGENS[persId];
