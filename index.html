@@ -615,8 +615,10 @@ const CORES_FILHOTE = ['#6fa35a', '#d4a24a', '#5f93b8', '#c4643a', '#8f72b8', '#
 
 /* ===================== Progresso ===================== */
 let progresso = { liberadas: 1, fases: {} };
-try { const p = JSON.parse(lerLS('gui_dino_v3') || 'null'); if (p && p.fases) progresso = p; } catch (e) { /* ok */ }
-function salvarProgresso() { salvarLS('gui_dino_v3', JSON.stringify(progresso)); }
+// progresso zerado em 13/12/2026: apaga os dados antigos e começa do zero
+try { for (const k of ['gui_dino_v3', 'gui_dino_pers', 'gui_dino_dif']) localStorage.removeItem(k); } catch (e) { /* ok */ }
+try { const p = JSON.parse(lerLS('gui_dino_v4') || 'null'); if (p && p.fases) progresso = p; } catch (e) { /* ok */ }
+function salvarProgresso() { salvarLS('gui_dino_v4', JSON.stringify(progresso)); }
 function dadosFase(id) { return progresso.fases[id] || { ouro: [false, false, false], tempo: null, ovos: 0, feito: false }; }
 
 /* ===================== Som e música ===================== */
@@ -1498,9 +1500,9 @@ const PERSONAGENS = {
   lucas: { nome: 'Lucas', nomeCompleto: 'Lucas', artigo: 'o', estilo: 'espetado', barba: true, pele: '#f2c9a6', peleS: '#d39a76', cabelo: '#3a2416', cabeloL: '#6a4630', camisa: '#2f74d8', camisaS: '#1b4a9a', calca: '#3c5a40', tenis: '#f6f6f8', jato: '#2fd0a0', linha: '#2a1c14' },
   rafaela: { nome: 'Rafaela', nomeCompleto: 'Rafaela', artigo: 'a', estilo: 'rabo', pele: '#f6d2b2', peleS: '#dca784', cabelo: '#2a1812', cabeloL: '#4e3226', camisa: '#9b59d6', camisaS: '#6a3aa0', calca: '#2e3a5a', tenis: '#ffffff', jato: '#ff6fae', laco: '#ff6fae', linha: '#2a1c14' }
 };
-let persId = PERSONAGENS[lerLS('gui_dino_pers')] ? lerLS('gui_dino_pers') : 'gui';
+let persId = PERSONAGENS[lerLS('gui_dino_pers2')] ? lerLS('gui_dino_pers2') : 'gui';
 let GC = PERSONAGENS[persId];
-aplicarDificuldade(lerLS('gui_dino_dif'));
+aplicarDificuldade(lerLS('gui_dino_dif2'));
 function desenharCabecaGui(c, x, y, r, dir = 1, P = GC) {
   c.save(); c.translate(x, y); c.scale(dir, 1);
   if (P.estilo === 'rabo') {
@@ -2065,7 +2067,7 @@ function abrirPersonagens() {
     const nome = document.createElement('div'); nome.className = 'n'; nome.textContent = PERSONAGENS[id].nome;
     bt.appendChild(cv); bt.appendChild(nome); cont.appendChild(bt);
     desenharRetratoCanvas(cv, id);
-    bt.addEventListener('click', () => { persId = id; GC = PERSONAGENS[id]; salvarLS('gui_dino_pers', id); som.clique(); abrirMapa(); });
+    bt.addEventListener('click', () => { persId = id; GC = PERSONAGENS[id]; salvarLS('gui_dino_pers2', id); som.clique(); abrirMapa(); });
   }
   desenharDificuldades();
   mostrarTela('telaPersonagem');
@@ -2074,7 +2076,7 @@ function desenharDificuldades() {
   const cont = document.getElementById('dificuldades'); cont.innerHTML = '';
   for (const [id, D] of Object.entries(DIFICULDADES)) {
     const b = document.createElement('button'); b.className = 'btn' + (id === difId ? ' principal' : ''); b.textContent = D.nome;
-    b.addEventListener('click', e => { e.currentTarget.blur(); aplicarDificuldade(id); salvarLS('gui_dino_dif', id); som.clique(); desenharDificuldades(); });
+    b.addEventListener('click', e => { e.currentTarget.blur(); aplicarDificuldade(id); salvarLS('gui_dino_dif2', id); som.clique(); desenharDificuldades(); });
     cont.appendChild(b);
   }
   document.getElementById('difDesc').textContent = DIFICULDADES[difId].desc;
