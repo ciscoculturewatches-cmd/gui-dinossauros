@@ -313,16 +313,23 @@ function estrela(c, x, y, r, rot) {
   c.closePath();
 }
 
-/* ===================== Foto do Gui ===================== */
-const FOTO = new Image(); let fotoOk = false;
-FOTO.onload = () => { fotoOk = true; }; FOTO.src = 'gui.jpg';
+/* ===================== Fotos dos personagens ===================== */
+const FOTOS = {};
+for (const [id, arq] of [['gui', 'gui.jpg'], ['lucas', 'lucas.jpg']]) {
+  const im = new Image(); FOTOS[id] = { im, ok: false };
+  im.onload = () => { FOTOS[id].ok = true; atualizarCartaFoto(id); }; im.src = arq;
+}
+function atualizarCartaFoto(id) {
+  const cv = document.querySelector('#cartasPers canvas[data-id="' + id + '"]');
+  if (cv) desenharRetratoCanvas(cv, id);
+}
 function retratoGui(c, x, y, r, id = persId) {
   c.save();
   c.fillStyle = 'rgba(0,0,0,.35)'; circ(c, x + r * .08, y + r * .12, r * 1.12); c.fill();
   const ga = c.createLinearGradient(x, y - r, x, y + r); ga.addColorStop(0, '#ffe08a'); ga.addColorStop(1, '#e8962a');
   c.fillStyle = ga; circ(c, x, y, r * 1.12); c.fill();
   c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.clip();
-  if (id === 'gui' && fotoOk) c.drawImage(FOTO, x - r, y - r, r * 2, r * 2);
+  if (FOTOS[id] && FOTOS[id].ok) c.drawImage(FOTOS[id].im, x - r, y - r, r * 2, r * 2);
   else { c.fillStyle = id === 'rafaela' ? '#ffd6ec' : id === 'lucas' ? '#bfe8ff' : '#8fd0ff'; c.fillRect(x - r, y - r, r * 2, r * 2); desenharCabecaGui(c, x - r * .05, y + r * .22, r * .62, 1, PERSONAGENS[id]); }
   c.fillStyle = 'rgba(255,255,255,.25)'; elipse(c, x - r * .3, y - r * .6, r * .55, r * .22, -.4); c.fill();
   c.restore();
@@ -1387,7 +1394,7 @@ function membro(c, x, y, a1, l1, a2, l2, w, corM) {
 }
 const PERSONAGENS = {
   gui: { nome: 'Gui', nomeCompleto: 'Guilherme', estilo: 'lado', pele: '#f4cdaa', peleS: '#d9a07c', cabelo: '#3e2718', cabeloL: '#6e4a32', camisa: '#e3262b', camisaS: '#a3121a', calca: '#3d5f9e', tenis: '#f6f6f8', jato: '#ff8a2a', linha: '#2a1c14' },
-  lucas: { nome: 'Lucas', nomeCompleto: 'Lucas', estilo: 'espetado', pele: '#efc39c', peleS: '#cf9670', cabelo: '#1c1410', cabeloL: '#3e3028', camisa: '#2f74d8', camisaS: '#1b4a9a', calca: '#3c5a40', tenis: '#f6f6f8', jato: '#2fd0a0', linha: '#2a1c14' },
+  lucas: { nome: 'Lucas', nomeCompleto: 'Lucas', estilo: 'espetado', barba: true, pele: '#f2c9a6', peleS: '#d39a76', cabelo: '#3a2416', cabeloL: '#6a4630', camisa: '#2f74d8', camisaS: '#1b4a9a', calca: '#3c5a40', tenis: '#f6f6f8', jato: '#2fd0a0', linha: '#2a1c14' },
   rafaela: { nome: 'Rafaela', nomeCompleto: 'Rafaela', estilo: 'rabo', pele: '#f6d2b2', peleS: '#dca784', cabelo: '#5a3420', cabeloL: '#8f5d3a', camisa: '#9b59d6', camisaS: '#6a3aa0', calca: '#2e3a5a', tenis: '#ffffff', jato: '#ff6fae', laco: '#ff6fae', linha: '#2a1c14' }
 };
 let persId = PERSONAGENS[lerLS('gui_dino_pers')] ? lerLS('gui_dino_pers') : 'gui';
@@ -1460,9 +1467,17 @@ function desenharCabecaGui(c, x, y, r, dir = 1, P = GC) {
     c.strokeStyle = L; c.lineWidth = r * .06;
     for (const ex of [r * .2 + r * .15, r * .66 + r * .17]) { c.beginPath(); c.moveTo(ex, -r * .18); c.lineTo(ex + r * .12, -r * .28); c.stroke(); }
   }
+  // barba cheia (Lucas)
+  if (P.barba) {
+    const barba = () => { c.beginPath(); c.moveTo(-r * .6, -r * .05); c.quadraticCurveTo(-r * .55, r * .55, -r * .1, r * .9); c.quadraticCurveTo(r * .35, r * 1.12, r * .8, r * .82); c.quadraticCurveTo(r * 1.0, r * .6, r * .96, r * .22); c.quadraticCurveTo(r * .7, r * .34, r * .5, r * .3); c.quadraticCurveTo(r * .1, r * .32, -r * .1, r * .15); c.quadraticCurveTo(-r * .35, r * .05, -r * .45, -r * .05); c.closePath(); };
+    c.fillStyle = L; c.save(); c.translate(0, r * .03); c.scale(1.04, 1.04); barba(); c.fill(); c.restore();
+    const gb = c.createLinearGradient(0, r * .1, 0, r * 1.05); gb.addColorStop(0, P.cabeloL); gb.addColorStop(1, P.cabelo);
+    c.fillStyle = gb; barba(); c.fill();
+    c.fillStyle = P.cabelo; elipse(c, r * .52, r * .36, r * .34, r * .09, .05); c.fill(); // bigode
+  }
   // nariz e sorriso de canto
   c.fillStyle = 'rgba(170,100,70,.35)'; elipse(c, r * .78, r * .3, r * .08, r * .05); c.fill();
-  c.strokeStyle = '#9a4a3a'; c.lineWidth = r * .08;
+  c.strokeStyle = P.barba ? '#f4e6dc' : '#9a4a3a'; c.lineWidth = r * .08;
   c.beginPath(); c.moveTo(r * .18, r * .52); c.quadraticCurveTo(r * .5, r * .7, r * .82, r * .48); c.stroke();
     // brilho geral (acabamento de brinquedo)
   c.fillStyle = 'rgba(255,255,255,.18)'; elipse(c, r * .45, -r * .55, r * .25, r * .1, -.3); c.fill();
@@ -1939,14 +1954,13 @@ function abrirPersonagens() {
   const cont = document.getElementById('cartasPers'); cont.innerHTML = '';
   for (const id of Object.keys(PERSONAGENS)) {
     const bt = document.createElement('button'); bt.className = 'carta' + (id === persId ? ' sel' : '');
-    const cv = document.createElement('canvas'); cv.width = 240; cv.height = 240;
+    const cv = document.createElement('canvas'); cv.width = 240; cv.height = 240; cv.dataset.id = id;
     const nome = document.createElement('div'); nome.className = 'n'; nome.textContent = PERSONAGENS[id].nome;
     bt.appendChild(cv); bt.appendChild(nome); cont.appendChild(bt);
     desenharRetratoCanvas(cv, id);
     bt.addEventListener('click', () => { persId = id; GC = PERSONAGENS[id]; salvarLS('gui_dino_pers', id); som.clique(); abrirMapa(); });
   }
   mostrarTela('telaPersonagem');
-  if (!fotoOk) FOTO.addEventListener('load', () => { const cvs = cont.querySelectorAll('canvas'); if (cvs[0]) desenharRetratoCanvas(cvs[0], 'gui'); }, { once: true });
 }
 clique('btnJogar', () => { iniciarAudio(); som.clique(); abrirPersonagens(); });
 clique('btnPersVoltar', () => { estado = 'titulo'; carregarNivel(0, true); mostrarTela('telaTitulo'); });
