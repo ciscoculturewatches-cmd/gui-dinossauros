@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#5cc8ff">
+<meta name="theme-color" content="#3d6f8e">
 <title>Gui e a Montanha dos Dinossauros</title>
 <style>
-  :root { --fonte: "Comic Sans MS", "Chalkboard SE", "Comic Neue", "Trebuchet MS", system-ui, sans-serif; }
+  :root { --fonte: "Avenir Next", "Trebuchet MS", "Segoe UI", system-ui, sans-serif; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
-    margin: 0; height: 100%; overflow: hidden; background: #5cc8ff;
+    margin: 0; height: 100%; overflow: hidden; background: #3d6f8e;
     font-family: var(--fonte); touch-action: none; user-select: none;
     -webkit-user-select: none; -webkit-touch-callout: none; overscroll-behavior: none;
   }
@@ -23,66 +23,66 @@
     padding: 12px; overflow-y: auto; z-index: 20; touch-action: pan-y;
   }
   .tela.ativa { display: flex; }
-  .tela.escura { background: rgba(20, 40, 70, .45); }
+  .tela.escura { background: rgba(10, 15, 20, .55); }
   .cartao {
-    background: rgba(255, 255, 255, .94); border-radius: 28px; padding: 16px 22px 18px;
+    background: rgba(24, 32, 38, .9); color: #e8e8e8; border-radius: 18px; padding: 16px 22px 18px;
     max-width: 780px; width: 100%; text-align: center; margin: auto;
     box-shadow: 0 10px 0 rgba(0, 0, 0, .15), 0 20px 40px rgba(0, 0, 0, .25);
-    border: 6px solid #ffcf3f; animation: entrar .35s ease-out;
+    border: 1px solid rgba(255, 255, 255, .15); animation: entrar .3s ease-out;
   }
   @keyframes entrar { from { transform: scale(.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
   .titulo {
-    margin: 0; font-size: clamp(26px, 5.6vw, 50px); line-height: 1.05; color: #ff7b29;
-    text-shadow: 3px 3px 0 #fff, 5px 5px 0 #2f8f4e;
+    margin: 0; font-size: clamp(26px, 5.6vw, 50px); line-height: 1.05; color: #f3ead8; font-weight: 800;
+    text-shadow: 0 3px 0 rgba(0, 0, 0, .45); letter-spacing: .5px;
   }
-  .titulo .nome { color: #2b9de0; }
-  .subtitulo { margin: 4px 0 0; font-size: clamp(15px, 2.6vw, 20px); color: #5a4a2a; }
+  .titulo .nome { color: #e8a13a; }
+  .subtitulo { margin: 4px 0 0; font-size: clamp(15px, 2.6vw, 20px); color: #b9c2c8; }
   .linha-meio { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
   #dinoMenu { width: min(250px, 42vw); aspect-ratio: 25 / 17; height: auto; }
 
   .btn { font-family: var(--fonte); font-weight: bold; border: none; cursor: pointer; color: #fff; border-radius: 999px; touch-action: manipulation; }
   .btn-grande {
     font-size: clamp(32px, 7vw, 58px); padding: .2em 1.3em; letter-spacing: 2px; margin: 8px;
-    background: linear-gradient(#ffb02e, #ff7a00); text-shadow: 2px 2px 0 #c25500;
-    box-shadow: 0 8px 0 #c25500, 0 12px 20px rgba(0, 0, 0, .25); animation: pulsar 1.2s ease-in-out infinite;
+    background: linear-gradient(#e8a13a, #c97d1c); border-radius: 14px;
+    box-shadow: 0 6px 0 #7f4d0f, 0 10px 18px rgba(0, 0, 0, .3);
   }
-  .btn-grande:active { transform: translateY(6px); box-shadow: 0 2px 0 #c25500; animation: none; }
+  .btn-grande:active { transform: translateY(4px); box-shadow: 0 2px 0 #7f4d0f; }
   .btn-medio {
     font-size: clamp(18px, 3.6vw, 26px); padding: .45em 1.2em; margin: 6px;
-    background: linear-gradient(#5fc8ff, #2b8fe0); box-shadow: 0 6px 0 #1b62a3; text-shadow: 1px 1px 0 #1b62a3;
+    background: rgba(255, 255, 255, .12); border-radius: 12px; box-shadow: 0 4px 0 rgba(0, 0, 0, .35);
   }
-  .btn-medio:active { transform: translateY(4px); box-shadow: 0 2px 0 #1b62a3; }
+  .btn-medio:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0, 0, 0, .35); }
   @keyframes pulsar { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
 
   .dicas { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px; }
   .dica {
-    background: #fff6d8; border-radius: 18px; padding: 8px 12px; display: flex; flex-direction: column;
-    align-items: center; justify-content: space-between; gap: 4px; min-width: 118px; border: 3px solid #ffe08a;
+    background: rgba(255, 255, 255, .06); border-radius: 12px; padding: 8px 12px; display: flex; flex-direction: column;
+    align-items: center; justify-content: space-between; gap: 4px; min-width: 118px; border: 1px solid rgba(255, 255, 255, .12);
   }
-  .dica .rotulo { font-size: 18px; font-weight: bold; color: #6b4a12; }
+  .dica .rotulo { font-size: 16px; font-weight: bold; color: #d8dde0; }
   .teclas { display: flex; gap: 6px; align-items: center; }
   .tecla {
     display: inline-flex; align-items: center; justify-content: center; min-width: 42px; height: 42px; padding: 0 8px;
-    border-radius: 10px; background: #fff; border: 3px solid #444; box-shadow: 0 4px 0 #444;
-    font-size: 15px; font-weight: bold; color: #333;
+    border-radius: 8px; background: #2c363d; border: 2px solid #6b7880; box-shadow: 0 3px 0 #11171b;
+    font-size: 15px; font-weight: bold; color: #e8e8e8;
   }
   .tecla svg { width: 22px; height: 22px; }
-  .bolinha { width: 46px; height: 46px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; border: 3px solid #fff; box-shadow: 0 3px 0 rgba(0,0,0,.25); }
+  .bolinha { width: 46px; height: 46px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; border: 2px solid rgba(255,255,255,.6); box-shadow: 0 3px 0 rgba(0,0,0,.25); }
   .bolinha svg { width: 26px; height: 26px; }
   .mini { width: 52px; height: 52px; }
   .so-toque { display: none !important; }
   body.toque .so-toque { display: flex !important; }
   body.toque .so-teclado { display: none !important; }
-  .recorde { margin-top: 8px; font-size: clamp(15px, 2.6vw, 19px); color: #7a5a10; font-weight: bold; }
-  .grande-msg { font-size: clamp(26px, 6vw, 46px); color: #ff6b00; margin: 6px 0; text-shadow: 2px 2px 0 #ffe08a; }
-  .info { font-size: clamp(18px, 3.6vw, 26px); color: #444; margin: 6px 0; }
+  .recorde { margin-top: 8px; font-size: clamp(15px, 2.6vw, 19px); color: #e8a13a; font-weight: bold; }
+  .grande-msg { font-size: clamp(26px, 5.5vw, 42px); color: #f3ead8; margin: 6px 0; font-weight: 800; }
+  .info { font-size: clamp(17px, 3.2vw, 22px); color: #c9d1d6; margin: 6px 0; }
   .novo-recorde {
-    display: inline-block; font-size: clamp(20px, 4vw, 30px); color: #fff; background: #ff4f8b; padding: 4px 18px;
-    border-radius: 999px; margin: 6px; animation: pulsar .8s infinite; box-shadow: 0 4px 0 #b8245a;
+    display: inline-block; font-size: clamp(20px, 4vw, 30px); color: #1b1b1b; background: #e8a13a; padding: 4px 18px;
+    border-radius: 10px; margin: 6px; box-shadow: 0 3px 0 #7f4d0f; font-weight: bold;
   }
   .escondido { display: none !important; }
   #telaVitoria { align-items: flex-end; }
-  #telaVitoria .cartao { margin: auto auto 0; padding: 10px 18px 12px; background: rgba(255,255,255,.9); }
+  #telaVitoria .cartao { margin: auto auto 0; padding: 10px 18px 12px; background: rgba(24, 32, 38, .88); }
   #telaVitoria .btn-grande { font-size: clamp(24px, 5vw, 40px); white-space: nowrap; }
 
   @media (max-height: 520px) and (orientation: landscape) {
@@ -103,12 +103,12 @@
     display: flex; gap: 10px; z-index: 30;
   }
   .btn-redondo {
-    width: 58px; height: 58px; border-radius: 50%; background: #fff; border: 4px solid #2b8fe0; padding: 0;
+    width: 58px; height: 58px; border-radius: 50%; background: rgba(24, 32, 38, .75); border: 2px solid rgba(255, 255, 255, .35); padding: 0;
     box-shadow: 0 5px 0 rgba(0, 0, 0, .25); display: flex; align-items: center; justify-content: center; cursor: pointer;
   }
   .btn-redondo:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0, 0, 0, .25); }
   .btn-redondo svg { width: 30px; height: 30px; }
-  #btnPausa { width: 72px; height: 72px; background: #ffb02e; border-color: #fff; display: none; }
+  #btnPausa { width: 68px; height: 68px; background: #c97d1c; border-color: rgba(255, 255, 255, .5); display: none; }
   #btnPausa svg { width: 36px; height: 36px; }
   body.jogando #btnPausa { display: flex; }
 
@@ -121,15 +121,15 @@
   body.toque.jogando #controlesToque { display: flex; }
   .grupo { display: flex; gap: 16px; pointer-events: auto; }
   .btn-toque {
-    width: min(23vw, 108px); height: min(23vw, 108px); border-radius: 50%; border: 5px solid #fff;
-    box-shadow: 0 7px 0 rgba(0, 0, 0, .28); display: flex; align-items: center; justify-content: center;
+    width: min(23vw, 108px); height: min(23vw, 108px); border-radius: 50%; border: 3px solid rgba(255, 255, 255, .55);
+    box-shadow: 0 6px 0 rgba(0, 0, 0, .3); display: flex; align-items: center; justify-content: center;
     opacity: .9; touch-action: none; padding: 0; cursor: pointer;
   }
   .btn-toque svg { width: 55%; height: 55%; pointer-events: none; }
   .btn-toque.ativo { transform: translateY(5px) scale(.94); box-shadow: 0 2px 0 rgba(0, 0, 0, .28); filter: brightness(1.15); }
-  #tEsq { background: #4d96ff; }
-  #tDir { background: #ff6b6b; }
-  #tCima { background: #36c26a; width: min(27vw, 124px); height: min(27vw, 124px); }
+  #tEsq { background: rgba(40, 55, 65, .82); }
+  #tDir { background: rgba(40, 55, 65, .82); }
+  #tCima { background: rgba(201, 125, 28, .9); width: min(27vw, 124px); height: min(27vw, 124px); }
 </style>
 </head>
 <body>
@@ -138,10 +138,10 @@
 <!-- Botões do topo: pausa, som, tela cheia -->
 <div id="botoesTopo">
   <button id="btnTela" class="btn-redondo" aria-label="Tela cheia" title="Tela cheia">
-    <svg viewBox="0 0 24 24" fill="none" stroke="#2b8fe0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#e8e8e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
   </button>
   <button id="btnSom" class="btn-redondo" aria-label="Som" title="Ligar/desligar som">
-    <svg id="iconeSomOn" viewBox="0 0 24 24" fill="none" stroke="#2b8fe0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2b8fe0"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
+    <svg id="iconeSomOn" viewBox="0 0 24 24" fill="none" stroke="#e8e8e8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#e8e8e8"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
     <svg id="iconeSomOff" viewBox="0 0 24 24" fill="none" stroke="#e0402b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#e0402b"/><path d="M16 9l5 6M21 9l-5 6"/></svg>
   </button>
   <button id="btnPausa" class="btn-redondo" aria-label="Pausar" title="Pausar">
@@ -164,7 +164,7 @@
 <div id="telaInicio" class="tela ativa">
   <div class="cartao">
     <h1 class="titulo"><span class="nome">Gui</span> e a Montanha<br>dos Dinossauros</h1>
-    <p class="subtitulo">Suba até o ninho do dinossauro bebê!</p>
+    <p class="subtitulo">Escale a montanha, pegue os ovos e chegue ao ninho no topo.</p>
     <div class="linha-meio">
       <canvas id="dinoMenu" width="250" height="170"></canvas>
       <button id="btnJogar" class="btn btn-grande">JOGAR</button>
@@ -172,22 +172,22 @@
     <div class="dicas">
       <div class="dica">
         <div class="teclas so-teclado">
-          <span class="tecla"><svg viewBox="0 0 24 24"><path d="M15 5 7 12l8 7z" fill="#333"/></svg></span>
-          <span class="tecla"><svg viewBox="0 0 24 24"><path d="M9 5l8 7-8 7z" fill="#333"/></svg></span>
+          <span class="tecla"><svg viewBox="0 0 24 24"><path d="M15 5 7 12l8 7z" fill="#e8e8e8"/></svg></span>
+          <span class="tecla"><svg viewBox="0 0 24 24"><path d="M9 5l8 7-8 7z" fill="#e8e8e8"/></svg></span>
         </div>
         <div class="teclas so-toque">
-          <span class="bolinha" style="background:#4d96ff"><svg viewBox="0 0 24 24"><path d="M15 5 7 12l8 7z" fill="#fff"/></svg></span>
-          <span class="bolinha" style="background:#ff6b6b"><svg viewBox="0 0 24 24"><path d="M9 5l8 7-8 7z" fill="#fff"/></svg></span>
+          <span class="bolinha" style="background:#2c3a44"><svg viewBox="0 0 24 24"><path d="M15 5 7 12l8 7z" fill="#fff"/></svg></span>
+          <span class="bolinha" style="background:#2c3a44"><svg viewBox="0 0 24 24"><path d="M9 5l8 7-8 7z" fill="#fff"/></svg></span>
         </div>
         <span class="rotulo">Andar</span>
       </div>
       <div class="dica">
         <div class="teclas so-teclado">
-          <span class="tecla"><svg viewBox="0 0 24 24"><path d="M5 16l7-8 7 8z" fill="#333"/></svg></span>
+          <span class="tecla"><svg viewBox="0 0 24 24"><path d="M5 16l7-8 7 8z" fill="#e8e8e8"/></svg></span>
           <span class="tecla" style="min-width:70px">espaço</span>
         </div>
         <div class="teclas so-toque">
-          <span class="bolinha" style="background:#36c26a"><svg viewBox="0 0 24 24"><path d="M5 16l7-8 7 8z" fill="#fff"/></svg></span>
+          <span class="bolinha" style="background:#c97d1c"><svg viewBox="0 0 24 24"><path d="M5 16l7-8 7 8z" fill="#fff"/></svg></span>
         </div>
         <span class="rotulo">Subir</span>
       </div>
@@ -197,7 +197,7 @@
       </div>
       <div class="dica">
         <div class="teclas"><canvas class="mini" data-desenho="ptero" width="52" height="52"></canvas><canvas class="mini" data-desenho="coco" width="52" height="52"></canvas></div>
-        <span class="rotulo">Desvie!</span>
+        <span class="rotulo">Desvie</span>
       </div>
     </div>
     <div id="textoRecorde" class="recorde"></div>
@@ -208,7 +208,7 @@
 <div id="telaPausa" class="tela escura">
   <div class="cartao" style="max-width:460px">
     <div class="grande-msg">Pausa</div>
-    <div class="info">Respire fundo, explorador!</div>
+    <div class="info">Jogo pausado.</div>
     <button id="btnContinuarPausa" class="btn btn-grande">CONTINUAR</button><br>
     <button id="btnMenuPausa" class="btn btn-medio">Menu inicial</button>
   </div>
@@ -217,8 +217,8 @@
 <!-- Perdeu as vidas -->
 <div id="telaOps" class="tela escura">
   <div class="cartao" style="max-width:520px">
-    <div class="grande-msg">Ops! O Gui ficou tontinho!</div>
-    <div class="info">Sem problema! Vamos voltar para a última bandeira.</div>
+    <div class="grande-msg">Sem vidas!</div>
+    <div class="info">Você volta da última bandeira.</div>
     <div id="opsInfo" class="info"></div>
     <div id="opsRecorde" class="novo-recorde escondido">Novo recorde!</div><br>
     <button id="btnContinuar" class="btn btn-grande">CONTINUAR</button><br>
@@ -249,18 +249,20 @@
    ===================================================================== */
 const CONFIG = {
   vidas: 3,                    // corações no começo
-  velocidadeSubida: 130,       // rapidez para subir (40 = 1 metro por segundo)
-  velocidadeLado: 240,         // rapidez para andar para os lados
-  tempoInvencivel: 2,          // segundos piscando depois de uma batida
-  tempoEstrela: 7,             // segundos de proteção do ovo dourado
-  metrosPorFase: 60,           // altura de cada fase (3 fases)
-  metrosEntreBandeiras: 20,    // de quantos em quantos metros aparece uma bandeira
-  metrosSemObstaculos: 6,      // começo tranquilo, sem obstáculos
+  velocidadeSubida: 125,       // rapidez para subir (40 = 1 metro por segundo)
+  velocidadeLado: 250,         // rapidez para andar para os lados
+  tempoInvencivel: 1.5,        // segundos piscando depois de uma batida
+  tempoEstrela: 5,             // segundos de proteção (escudo) do ovo dourado
+  metrosPorFase: 75,           // altura de cada fase (3 fases)
+  metrosEntreBandeiras: 25,    // de quantos em quantos metros aparece uma bandeira
+  metrosSemObstaculos: 3,      // começo sem obstáculos
   pontosOvoDourado: 5,         // quantos ovos vale um ovo dourado
+  quedaAoBater: 2,             // quantos metros escorrega ao levar uma batida (0 = não escorrega)
+  // "max" = quantos obstáculos daquele tipo podem estar na tela ao mesmo tempo
   fases: [
-    { nome: 'Floresta', ptero: { intervalo: 7.5, velocidade: 55 }, pedra: { intervalo: 8.5, velocidade: 105, aviso: 1.9 }, braquio: { intervalo: 17 } },
-    { nome: 'Vulcão',   ptero: { intervalo: 6.5, velocidade: 65 }, pedra: { intervalo: 6.5, velocidade: 120, aviso: 1.7 }, braquio: { intervalo: 14 } },
-    { nome: 'Céu',      ptero: { intervalo: 5.5, velocidade: 75 }, pedra: { intervalo: 6.0, velocidade: 130, aviso: 1.6 }, braquio: { intervalo: 12 } }
+    { nome: 'Floresta', ptero: { intervalo: 4.5, velocidade: 85, max: 2 },  pedra: { intervalo: 4.5, velocidade: 170, aviso: 1.3, max: 2 },  braquio: { intervalo: 11 } },
+    { nome: 'Vulcão',   ptero: { intervalo: 3.8, velocidade: 100, max: 2 }, pedra: { intervalo: 3.5, velocidade: 195, aviso: 1.15, max: 3 }, braquio: { intervalo: 9 } },
+    { nome: 'Céu',      ptero: { intervalo: 3.2, velocidade: 115, max: 3 }, pedra: { intervalo: 3.0, velocidade: 215, aviso: 1.0, max: 3 },  braquio: { intervalo: 7.5 } }
   ]
 };
 
@@ -272,10 +274,9 @@ const TOPO = FASE_PX * 3;
 const LINHA = 64;                    // altura de cada faixa da parede
 const TAU = Math.PI * 2;
 const CONTORNO = '#3a2a1a';
-const INCENTIVOS = ['Muito bem, Gui!', 'Que escalada incrível!', 'Você é demais!', 'Isso aí, Gui!',
-  'Mandou bem!', 'Super explorador!', 'Continue subindo!', 'Uau, Gui!'];
-const CORES_OVO = ['#ff8fab', '#7ad7f0', '#a0e77d', '#c3a6ff', '#ffb35c', '#ff6b6b'];
-const CORES_APOIO = ['#ff6b6b', '#ffd93d', '#6bcb77', '#4d96ff', '#ff9ff3', '#ff9f43'];
+const INCENTIVOS = ['Boa!', 'Boa, Gui!', 'Mandou bem.', 'Bela escalada.', 'Continue assim.', 'Segue firme.'];
+const CORES_OVO = ['#e9dcc0', '#b9c9a3', '#9fb8c4', '#d9b38c', '#c9a0a0', '#a9a3c2'];
+const CORES_APOIO = ['#b5793f', '#6f8a5a', '#5f7a8c', '#a8a08a', '#8c5a4a'];
 
 const rand = (a, b) => a + Math.random() * (b - a);
 const escolher = arr => arr[Math.floor(Math.random() * arr.length)];
@@ -408,7 +409,6 @@ function desenharExplorador(c, x, y, j, t) {
   c.fillStyle = '#6b3e1e'; c.beginPath(); c.arc(-j.dir * 3, -62, 13, Math.PI * 0.95, Math.PI * 2.05); c.fill();
   // rosto virado para o lado
   c.fillStyle = '#2a1a0a'; circulo(c, j.dir * 7, -61, 2.4); c.fill();
-  c.fillStyle = 'rgba(255,120,120,.6)'; circulo(c, j.dir * 9, -55, 3); c.fill();
   c.strokeStyle = '#2a1a0a'; c.lineWidth = 1.8; c.beginPath(); c.arc(j.dir * 7, -57, 3.5, 0.2, Math.PI - 0.2); c.stroke();
   // mochila
   c.fillStyle = '#3c9d4e'; c.strokeStyle = CONTORNO; c.lineWidth = 2.5;
@@ -425,7 +425,7 @@ function desenharExplorador(c, x, y, j, t) {
     c.globalAlpha = 1;
     for (let i = 0; i < 3; i++) {
       const a = t * 5 + i * TAU / 3;
-      c.fillStyle = ['#ffd93d', '#ff9ff3', '#7ad7f0'][i]; c.strokeStyle = CONTORNO; c.lineWidth = 1.5;
+      c.fillStyle = '#f0d070'; c.strokeStyle = CONTORNO; c.lineWidth = 1.5;
       caminhoEstrela(c, Math.cos(a) * 22, -92 + Math.sin(a) * 6, 7, t * 4); c.fill(); c.stroke();
     }
   }
@@ -452,18 +452,17 @@ function desenharPtero(c, x, y, dir, t, cor) {
     c.quadraticCurveTo(lado * 16, 3, lado * 6, 8); c.closePath(); c.fill(); c.stroke();
   }
   c.fillStyle = cor; elipse(c, 0, 2, 15, 13); c.fill(); c.stroke();
-  c.fillStyle = '#fff0c8'; elipse(c, 3, 6, 8, 7); c.fill();
+  c.fillStyle = '#d8ccb0'; elipse(c, 3, 6, 8, 7); c.fill();
   // crista e bico
-  c.fillStyle = '#ff9f43';
+  c.fillStyle = '#b5793f';
   c.beginPath(); c.moveTo(8, -16); c.lineTo(-10, -27); c.lineTo(12, -22); c.closePath(); c.fill(); c.stroke();
   c.fillStyle = cor; circulo(c, 14, -12, 12); c.fill(); c.stroke();
-  c.fillStyle = '#ffc94d';
+  c.fillStyle = '#d1a24a';
   c.beginPath(); c.moveTo(23, -15); c.lineTo(42, -9); c.lineTo(23, -5); c.closePath(); c.fill(); c.stroke();
   // olho e sorriso
   c.fillStyle = '#fff'; circulo(c, 17, -15, 5.5); c.fill(); c.lineWidth = 1.5; c.stroke();
   c.fillStyle = '#222'; circulo(c, 18.5, -15, 3); c.fill();
   c.fillStyle = '#fff'; circulo(c, 19.5, -16.5, 1.2); c.fill();
-  c.fillStyle = 'rgba(255,120,150,.6)'; circulo(c, 13, -6, 3); c.fill();
   c.strokeStyle = CONTORNO; c.lineWidth = 1.6; c.beginPath(); c.arc(20, -9, 3, 0.2, Math.PI - 0.4); c.stroke();
   c.restore();
 }
@@ -518,7 +517,6 @@ function desenharDino(c, x, y, s, cor, barriga, esp, t, pulo = 0) {
     c.fillStyle = '#222'; circulo(c, 43, -92, 5.5); c.fill();
     c.fillStyle = '#fff'; circulo(c, 45, -95, 2); c.fill();
   }
-  c.fillStyle = 'rgba(255,110,140,.55)'; circulo(c, 50, -70, 6); c.fill();
   c.strokeStyle = CONTORNO; c.lineWidth = 3; c.beginPath(); c.arc(60, -74, 9, 0.15, Math.PI * 0.85); c.stroke();
   c.fillStyle = CONTORNO; circulo(c, 70, -82, 2); c.fill();
   c.restore();
@@ -527,7 +525,7 @@ function desenharDino(c, x, y, s, cor, barriga, esp, t, pulo = 0) {
 function desenharNinho(c, x, y, t, pulo) {
   c.save(); c.translate(x, y);
   c.fillStyle = '#7a4a22'; elipse(c, 0, -14, 70, 20); c.fill();
-  desenharDino(c, -6, -8, 0.5, '#7fd36b', '#dff7b0', '#ff9f43', t, pulo);
+  desenharDino(c, -6, -8, 0.5, '#6f9a5a', '#c9d6a0', '#b5793f', t, pulo);
   // casca de ovo na cabeça do filhote
   c.save(); c.translate(11, -8 - pulo - 54);
   c.fillStyle = '#fff8e6'; c.strokeStyle = CONTORNO; c.lineWidth = 2;
@@ -540,8 +538,8 @@ function desenharNinho(c, x, y, t, pulo) {
   c.strokeStyle = '#6b4320'; c.lineWidth = 2.5;
   for (let i = -4; i <= 4; i++) { c.beginPath(); c.moveTo(i * 15 - 10, -4 + Math.abs(i) * 1); c.lineTo(i * 15 + 12, 6 - Math.abs(i)); c.stroke(); }
   // ovinhos ao lado
-  desenharOvo(c, -52, -18, '#ff8fab', t, false, 0.6);
-  desenharOvo(c, 52, -18, '#7ad7f0', t + 1, false, 0.6);
+  desenharOvo(c, -52, -18, '#e9dcc0', t, false, 0.6);
+  desenharOvo(c, 52, -18, '#b9c9a3', t + 1, false, 0.6);
   c.restore();
 }
 
@@ -613,9 +611,9 @@ const nuvensFundo = [];
 
 const faseDe = y => clamp(Math.floor(y / FASE_PX), 0, 2);
 const PALETAS = [
-  { ceuA: '#5cc8ff', ceuB: '#c9f3ff', parede: '#c39563', escura: '#94693d' },
-  { ceuA: '#ff8f5a', ceuB: '#ffd6a0', parede: '#ab6a52', escura: '#743e33' },
-  { ceuA: '#86c9ff', ceuB: '#f4fbff', parede: '#b6b1d9', escura: '#8580b3' }
+  { ceuA: '#4f8fb3', ceuB: '#a9cfdc', parede: '#8b7660', escura: '#62513f' },
+  { ceuA: '#5a2e2a', ceuB: '#c26a3e', parede: '#6e4a40', escura: '#43292a' },
+  { ceuA: '#3f6f9e', ceuB: '#cfe2ee', parede: '#8e8f9c', escura: '#62636f' }
 ];
 function paleta(y) {
   const fp = y / FASE_PX;
@@ -646,7 +644,7 @@ function gerarOvos() {
     ovosMundo.push({ x: rand(60, LARG - 60), y, cor: escolher(CORES_OVO), dourado: false, pego: false, t: rand(0, 6) });
   }
   for (let f = 0; f < 3; f++) {
-    for (const k of [0.42, 0.82]) {
+    for (const k of [0.6]) {
       const y = f * FASE_PX + k * FASE_PX + rand(-60, 60);
       ovosMundo = ovosMundo.filter(o => Math.abs(o.y - y) > 70);
       ovosMundo.push({ x: rand(80, LARG - 80), y, cor: '#ffd000', dourado: true, pego: false, t: 0 });
@@ -681,21 +679,21 @@ function criarPtero(f) {
   const y = Math.min(jogador.y + 190 + rand(0, alcance), TOPO - 150);
   obstaculos.push({
     tipo: 'ptero', x: lado < 0 ? -paredeX0 - 70 : LARG + paredeX0 + 70, base: y, y, vx: -lado * f.ptero.velocidade,
-    t: rand(0, 6), cor: escolher(['#a77bea', '#4fc3c7', '#ff8fab', '#ffa65c'])
+    t: rand(0, 6), cor: escolher(['#6d7f8c', '#8a5a44', '#5f7356', '#7a6a8a'])
   });
 }
 function criarPedra(f) {
-  const x = clamp(jogador.x + rand(-110, 110), 40, LARG - 40);
+  const x = clamp(jogador.x + rand(-70, 70), 40, LARG - 40);
   obstaculos.push({ tipo: 'pedra', x, y: camY + viewH + 40, aviso: f.pedra.aviso, vy: f.pedra.velocidade, rot: 0, coco: Math.random() < 0.5, somT: 0 });
 }
 function criarBraquio() {
   const lado = Math.random() < 0.5 ? -1 : 1;
   const y = Math.min(jogador.y + rand(140, 260), TOPO - 180);
-  obstaculos.push({ tipo: 'braquio', lado, y, fase: 'aviso', tf: 1.9, e: 0, eIni: 0, t: 0 });
+  obstaculos.push({ tipo: 'braquio', lado, y, fase: 'aviso', tf: 1.3, e: 0, eIni: 0, t: 0 });
 }
 function pontosBraquio(o) {
   const dirIn = o.lado < 0 ? 1 : -1, baseX = o.lado < 0 ? -34 : LARG + 34;
-  const alcance = 40 + o.e * 190;
+  const alcance = 40 + o.e * 230;
   const hx = baseX + dirIn * alcance, hy = o.y + Math.sin(o.t * 2) * 5;
   const bx = baseX, by = o.y - 95;
   const cx = baseX + dirIn * alcance * 0.25, cy = o.y + 35;
@@ -729,12 +727,12 @@ function gerarObstaculos(dt) {
   const f = CONFIG.fases[faseDe(j.y)];
   const conta = tp => obstaculos.filter(o => o.tipo === tp && !o.inof).length;
   timers.ptero -= dt; timers.pedra -= dt; timers.braquio -= dt;
-  if (timers.ptero <= 0) { if (conta('ptero') < 2) criarPtero(f); timers.ptero = f.ptero.intervalo * rand(0.8, 1.25); }
-  if (timers.pedra <= 0) { if (conta('pedra') < 2) criarPedra(f); timers.pedra = f.pedra.intervalo * rand(0.8, 1.25); }
+  if (timers.ptero <= 0) { if (conta('ptero') < f.ptero.max) criarPtero(f); timers.ptero = f.ptero.intervalo * rand(0.8, 1.25); }
+  if (timers.pedra <= 0) { if (conta('pedra') < f.pedra.max) criarPedra(f); timers.pedra = f.pedra.intervalo * rand(0.8, 1.25); }
   if (timers.braquio <= 0) {
     if (conta('braquio') < 1) criarBraquio();
     timers.braquio = f.braquio.intervalo * rand(0.85, 1.2);
-    timers.ptero = Math.max(timers.ptero, 2.5); // não junta tudo de uma vez
+    timers.ptero = Math.max(timers.ptero, 1.5); // não junta tudo de uma vez
   }
 }
 function atualizarObstaculos(dt) {
@@ -758,7 +756,7 @@ function atualizarObstaculos(dt) {
       if (o.aviso <= 0 && o.y < camY - 120) o.remover = true;
     } else if (o.tipo === 'braquio') {
       o.t += dt; o.tf -= dt;
-      if (o.fase === 'aviso') { if (o.tf <= 0) { o.fase = 'esticando'; o.tf = o.dur = 1.5; } }
+      if (o.fase === 'aviso') { if (o.tf <= 0) { o.fase = 'esticando'; o.tf = o.dur = 1.0; } }
       else if (o.fase === 'esticando') { o.e = suave(0, 1, 1 - o.tf / o.dur); if (o.tf <= 0) { o.e = 1; o.fase = 'parado'; o.tf = 2.2; } }
       else if (o.fase === 'parado') { if (o.tf <= 0) { o.fase = 'voltando'; o.eIni = 1; o.tf = o.dur = 1.5; } }
       else if (o.fase === 'voltando') { o.e = o.eIni * suave(0, 1, o.tf / o.dur); if (o.tf <= 0) o.remover = true; }
@@ -775,7 +773,7 @@ function verificarColisoes() {
       if (!corpo.some(p => Math.hypot(p.x - c.x, p.y - c.y) < p.r + c.r - 3)) continue;
       if (j.estrela > 0) {
         afastar(o); som.boing(); brilhos(c.x, c.y, 14, ['#ffe14d', '#fff', '#ff9ff3']);
-        mostrarMensagem('POW! Protegido!', '#e09a00', 1.2);
+        mostrarMensagem('Escudo!', '#e09a00', 1);
       } else if (j.inv <= 0) {
         levarBatida(o);
       }
@@ -787,13 +785,14 @@ function levarBatida(o) {
   const j = jogador;
   vidas--; j.inv = CONFIG.tempoInvencivel; j.tonto = CONFIG.tempoInvencivel;
   afastar(o); som.batida();
-  brilhos(j.x, j.y + 60, 10, ['#ffd93d', '#fff']);
+  brilhos(j.x, j.y + 60, 10, ['#f0d070', '#fff']);
+  j.y = Math.max(checkpointY, j.y - CONFIG.quedaAoBater * PX);
   if (vidas <= 0) {
     estado = 'ops'; opsT = 1.5; j.tonto = 2;
     teclas.esq = teclas.dir = teclas.cima = false;
     document.body.classList.remove('jogando');
   } else {
-    mostrarMensagem(escolher(['Opa! Tudo bem!', 'Ai! Cuidado, Gui!', 'Ufa! Continue!']), '#e0408b', 1.3);
+    mostrarMensagem('Cuidado!', '#e0408b', 1);
   }
 }
 
@@ -816,14 +815,14 @@ function atualizarJogo(dt) {
     if (!b.ok && j.y >= b.y) {
       b.ok = true; checkpointY = b.y; som.bandeira();
       brilhos(28, b.y + 90, 18, ['#ff6b6b', '#ffd93d', '#6bcb77', '#4d96ff']);
-      if (b.m % CONFIG.metrosPorFase !== 0) mostrarMensagem('Bandeira! ' + escolher(INCENTIVOS), '#2b9de0', 2);
+      if (b.m % CONFIG.metrosPorFase !== 0) mostrarMensagem('Checkpoint: ' + b.m + ' m', '#2b9de0', 1.6);
     }
   }
   // fase
   const f = faseDe(j.y);
   if (f !== faseAtualIdx) {
     faseAtualIdx = f;
-    mostrarMensagem('Fase ' + (f + 1) + ': ' + CONFIG.fases[f].nome + '!', f === 1 ? '#e8541c' : '#2b9de0', 2.6, true);
+    mostrarMensagem('Fase ' + (f + 1) + ': ' + CONFIG.fases[f].nome, f === 1 ? '#e8541c' : '#2b9de0', 2.2, true);
   }
   // recorde de altura
   const m = Math.floor(j.y / PX);
@@ -839,10 +838,10 @@ function atualizarJogo(dt) {
       if (o.dourado) {
         ovos += CONFIG.pontosOvoDourado; j.estrela = CONFIG.tempoEstrela; som.dourado();
         brilhos(o.x, o.y, 24, ['#ffe14d', '#fff', '#ffb000']);
-        mostrarMensagem('Ovo dourado! Estrela!', '#e09a00', 2);
+        mostrarMensagem('Escudo ativado', '#e09a00', 1.6);
       } else {
         ovos++; som.ovo(); brilhos(o.x, o.y, 10, [o.cor, '#fff']);
-        if (!mensagem && Math.random() < 0.4) incentivo();
+        if (!mensagem && Math.random() < 0.1) incentivo();
       }
       if (ovos > recOvos) {
         recOvos = ovos; salvarLS('gui_dino_rec_ovos', recOvos);
@@ -861,7 +860,7 @@ function iniciarVitoria() {
   for (const o of obstaculos) afastar(o);
   jogador.alvoX = jogador.x < LARG / 2 ? LARG / 2 - 120 : LARG / 2 + 120;
   jogador.inv = 0; jogador.tonto = 0;
-  som.vitoria(); soltarConfete(80);
+  som.vitoria(); soltarConfete(40);
 }
 function atualizar(dt) {
   tempo += dt;
@@ -922,7 +921,7 @@ function desenharFundo() {
   // morros da floresta
   const baseMorro = viewH - (140 - camY) * 0.4;
   if (baseMorro - 160 < viewH) {
-    for (const [cor, alt, fr, desl] of [['#8fd37a', 130, 0.008, 0], ['#5fbf5f', 80, 0.012, 2]]) {
+    for (const [cor, alt, fr, desl] of [['#5f8a5a', 130, 0.008, 0], ['#46704a', 80, 0.012, 2]]) {
       ctx.fillStyle = cor; ctx.beginPath(); ctx.moveTo(0, viewH);
       for (let x = 0; x <= viewW + 20; x += 20) ctx.lineTo(x, baseMorro - alt + Math.sin(x * fr + desl) * 30);
       ctx.lineTo(viewW, viewH); ctx.closePath(); ctx.fill();
@@ -931,7 +930,7 @@ function desenharFundo() {
   // vulcões ao longe
   const baseV = viewH - (FASE_PX * 2 - 120 - camY) * 0.3;
   if (baseV - 340 < viewH && baseV > -40) {
-    for (const [cx, w, h, cor] of [[viewW * 0.12, 260, 230, '#8a4b3c'], [viewW * 0.86, 320, 300, '#7a3f33']]) {
+    for (const [cx, w, h, cor] of [[viewW * 0.12, 260, 230, '#4f302a'], [viewW * 0.86, 320, 300, '#442822']]) {
       ctx.fillStyle = cor; ctx.beginPath();
       ctx.moveTo(cx - w, baseV + 400); ctx.lineTo(cx - w * 0.22, baseV - h); ctx.lineTo(cx + w * 0.22, baseV - h); ctx.lineTo(cx + w, baseV + 400);
       ctx.closePath(); ctx.fill();
@@ -944,7 +943,7 @@ function desenharFundo() {
         circulo(ctx, cx + Math.sin(k * 6 + i) * 18, baseV - h - 20 - k * 180, 20 + k * 40); ctx.fill();
       }
     }
-    ctx.fillStyle = '#9b5a45'; ctx.fillRect(0, baseV + 60, viewW, viewH);
+    ctx.fillStyle = '#5e3a30'; ctx.fillRect(0, baseV + 60, viewW, viewH);
   }
 }
 function desenharParede() {
@@ -1002,14 +1001,13 @@ function arvore(x, y, s) {
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
   ctx.fillStyle = '#8b5a2b'; ctx.strokeStyle = CONTORNO; ctx.lineWidth = 3;
   caminhoRet(ctx, -10, -90, 20, 92, 6); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#3fae49';
+  ctx.fillStyle = '#3e7040';
   ctx.beginPath(); ctx.arc(0, -110, 42, 0, TAU); ctx.arc(-34, -88, 30, 0, TAU); ctx.arc(34, -88, 30, 0, TAU); ctx.fill();
-  ctx.fillStyle = '#5cc85c'; circulo(ctx, -10, -120, 18); ctx.fill();
-  ctx.fillStyle = '#ff6b6b'; circulo(ctx, 18, -100, 6); ctx.fill(); circulo(ctx, -22, -86, 6); ctx.fill();
+  ctx.fillStyle = '#4f8550'; circulo(ctx, -10, -120, 18); ctx.fill();
   ctx.restore();
 }
 function samambaia(x, y, s) {
-  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.strokeStyle = '#2f9a45'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.strokeStyle = '#3d6e3f'; ctx.lineWidth = 6; ctx.lineCap = 'round';
   for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(i * 14, -30, i * 24, -36 + Math.abs(i) * 8); ctx.stroke(); }
   ctx.restore();
 }
@@ -1018,15 +1016,15 @@ function desenharChao() {
   if (y0 > viewH + 200) return;
   // decoração atrás (fora da parede)
   arvore(-120, y0 + 4, 1.1); arvore(-300, y0 + 4, 0.9); arvore(LARG + 140, y0 + 4, 1.2); arvore(LARG + 330, y0 + 4, 0.95);
-  desenharDino(ctx, -210, y0 + 6, 0.8, '#ffa94d', '#ffe3b0', '#6bcb77', tempo);
-  ctx.fillStyle = '#5ec453'; ctx.fillRect(-paredeX0 - 10, y0, viewW + 20, 22);
-  ctx.fillStyle = '#9b6a3c'; ctx.fillRect(-paredeX0 - 10, y0 + 20, viewW + 20, viewH);
-  ctx.fillStyle = '#4aa843';
+  desenharDino(ctx, -210, y0 + 6, 0.8, '#8a7a52', '#c9b98f', '#5c4a32', tempo);
+  ctx.fillStyle = '#4e8a44'; ctx.fillRect(-paredeX0 - 10, y0, viewW + 20, 22);
+  ctx.fillStyle = '#6e5038'; ctx.fillRect(-paredeX0 - 10, y0 + 20, viewW + 20, viewH);
+  ctx.fillStyle = '#3f7a3a';
   for (let x = -paredeX0 - 10; x < viewW - paredeX0 + 20; x += 26) { ctx.beginPath(); ctx.arc(x, y0 + 2, 10, Math.PI, 0); ctx.fill(); }
-  ctx.fillStyle = '#7d5230';
+  ctx.fillStyle = '#58402c';
   for (let x = -paredeX0; x < viewW - paredeX0; x += 70) { elipse(ctx, x + 20, y0 + 45 + (x % 3) * 8, 9, 5); ctx.fill(); }
   samambaia(20, y0 + 6, 1); samambaia(LARG - 20, y0 + 6, 1.1); samambaia(160, y0 + 8, 0.8);
-  for (const [fx, cor] of [[90, '#ff6b6b'], [330, '#ffd93d'], [420, '#ff9ff3'], [-60, '#4d96ff'], [LARG + 60, '#ff6b6b']]) {
+  for (const [fx, cor] of [[90, '#d9c27a'], [LARG + 60, '#c9a0a0']]) {
     ctx.fillStyle = cor; for (let i = 0; i < 5; i++) { circulo(ctx, fx + Math.cos(i * TAU / 5) * 6, y0 - 6 + Math.sin(i * TAU / 5) * 6, 4.5); ctx.fill(); }
     ctx.fillStyle = '#fff3a0'; circulo(ctx, fx, y0 - 6, 3.5); ctx.fill();
   }
@@ -1034,23 +1032,12 @@ function desenharChao() {
 function desenharTopo() {
   const y = Y(TOPO);
   if (y < -260 || y > viewH + 60) return;
-  // arco-íris
-  const cores = ['#ff6b6b', '#ff9f43', '#ffd93d', '#6bcb77', '#4d96ff', '#a77bea'];
-  ctx.save(); ctx.globalAlpha = 0.55; ctx.lineWidth = 12;
-  cores.forEach((c, i) => { ctx.strokeStyle = c; ctx.beginPath(); ctx.arc(LARG / 2, y + 20, 240 - i * 12, Math.PI, 0); ctx.stroke(); });
-  ctx.restore();
   // borda de grama/nuvem no topo
-  ctx.fillStyle = '#6bd16b'; ctx.strokeStyle = CONTORNO; ctx.lineWidth = 3;
+  ctx.fillStyle = '#4e8a44'; ctx.strokeStyle = CONTORNO; ctx.lineWidth = 3;
   caminhoRet(ctx, -16, y - 6, LARG + 32, 22, 11); ctx.fill(); ctx.stroke();
   nuvem(ctx, -110, y + 10, 1.1); nuvem(ctx, LARG + 40, y + 14, 1.2);
   const pulo = estado === 'vitoria' ? Math.abs(Math.sin(tempo * 6)) * 26 : Math.abs(Math.sin(tempo * 2)) * 6;
   desenharNinho(ctx, LARG / 2, y - 4, tempo, pulo);
-  if (estado !== 'vitoria') {
-    ctx.save(); ctx.font = 'bold 22px ' + FONTE; ctx.textAlign = 'center';
-    ctx.lineWidth = 5; ctx.strokeStyle = '#fff'; ctx.strokeText('Oi, Gui!', LARG / 2 + 70, y - 110 + Math.sin(tempo * 3) * 4);
-    ctx.fillStyle = '#e0408b'; ctx.fillText('Oi, Gui!', LARG / 2 + 70, y - 110 + Math.sin(tempo * 3) * 4);
-    ctx.restore();
-  }
 }
 function desenharBandeiras() {
   for (const b of bandeiras) {
@@ -1059,7 +1046,7 @@ function desenharBandeiras() {
     ctx.save();
     if (!b.ok) ctx.globalAlpha = 0.55;
     // varal de bandeirinhas
-    const cores = ['#ff6b6b', '#ffd93d', '#6bcb77', '#4d96ff', '#ff9ff3'];
+    const cores = ['#b5793f', '#c9b98f', '#6f8a5a'];
     ctx.strokeStyle = '#6b4320'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(30, y - 96); ctx.quadraticCurveTo(LARG / 2, y - 66, LARG - 10, y - 96); ctx.stroke();
     for (let i = 1; i < 14; i++) {
@@ -1072,7 +1059,7 @@ function desenharBandeiras() {
     ctx.fillStyle = '#8b5a2b'; ctx.strokeStyle = CONTORNO; ctx.lineWidth = 2;
     caminhoRet(ctx, 24, y - 100, 7, 104, 3); ctx.fill(); ctx.stroke();
     const topoB = b.ok ? y - 100 : y - 30, ond = Math.sin(tempo * 6) * 4;
-    ctx.fillStyle = b.ok ? '#ff4f6b' : '#bbbbbb';
+    ctx.fillStyle = b.ok ? '#c0473a' : '#bbbbbb';
     ctx.beginPath(); ctx.moveTo(31, topoB); ctx.quadraticCurveTo(52, topoB - 4 + ond, 72, topoB + 4);
     ctx.quadraticCurveTo(54, topoB + 14 - ond, 31, topoB + 26); ctx.closePath(); ctx.fill(); ctx.stroke();
     if (b.ok) { ctx.fillStyle = '#ffd93d'; caminhoEstrela(ctx, 48, topoB + 12, 6); ctx.fill(); }
@@ -1091,21 +1078,20 @@ function desenharBraquio(o) {
     ctx.lineCap = 'round';
     ctx.strokeStyle = CONTORNO; ctx.lineWidth = 30;
     ctx.beginPath(); ctx.moveTo(p.bx, p.by); ctx.quadraticCurveTo(p.cx, p.cy, p.hx, p.hy); ctx.stroke();
-    ctx.strokeStyle = '#7ccf6b'; ctx.lineWidth = 24;
+    ctx.strokeStyle = '#6f9a5a'; ctx.lineWidth = 24;
     ctx.beginPath(); ctx.moveTo(p.bx, p.by); ctx.quadraticCurveTo(p.cx, p.cy, p.hx, p.hy); ctx.stroke();
-    ctx.fillStyle = '#5fb04f';
+    ctx.fillStyle = '#557a45';
     for (let t = 0.3; t < 0.9; t += 0.18) {
       const u = 1 - t;
       circulo(ctx, u * u * p.bx + 2 * u * t * p.cx + t * t * p.hx, u * u * p.by + 2 * u * t * p.cy + t * t * p.hy - 4, 4); ctx.fill();
     }
     // cabeça
     ctx.save(); ctx.translate(p.hx, p.hy); ctx.scale(p.dirIn, 1);
-    ctx.fillStyle = '#7ccf6b'; ctx.strokeStyle = CONTORNO; ctx.lineWidth = 3;
+    ctx.fillStyle = '#6f9a5a'; ctx.strokeStyle = CONTORNO; ctx.lineWidth = 3;
     elipse(ctx, 8, -2, 27, 18); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#fff'; circulo(ctx, 10, -9, 6.5); ctx.fill(); ctx.lineWidth = 2; ctx.stroke();
     ctx.fillStyle = '#222'; circulo(ctx, 12, -9, 3.5); ctx.fill();
     ctx.fillStyle = '#fff'; circulo(ctx, 13.5, -10.5, 1.3); ctx.fill();
-    ctx.fillStyle = 'rgba(255,110,140,.55)'; circulo(ctx, 18, 3, 4); ctx.fill();
     ctx.strokeStyle = CONTORNO; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(24, 2, 6, 0.1, Math.PI * 0.8); ctx.stroke();
     ctx.fillStyle = CONTORNO; circulo(ctx, 31, -6, 1.8); ctx.fill();
     ctx.restore();
@@ -1114,9 +1100,9 @@ function desenharBraquio(o) {
   const bx = p.bx + tremer, by = p.by;
   if (pal.ceu > 0.5) { nuvem(ctx, bx - 60, by + 10, 1.3); }
   else {
-    ctx.fillStyle = pal.vulcao > 0.5 ? '#8a5a4a' : '#3fae49'; ctx.strokeStyle = CONTORNO; ctx.lineWidth = 3;
+    ctx.fillStyle = pal.vulcao > 0.5 ? '#8a5a4a' : '#3e7040'; ctx.strokeStyle = CONTORNO; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.arc(bx, by + 6, 40, 0, TAU); ctx.arc(bx - 26, by + 26, 28, 0, TAU); ctx.arc(bx + 26, by + 26, 28, 0, TAU); ctx.fill();
-    ctx.fillStyle = pal.vulcao > 0.5 ? '#a06a58' : '#5cc85c'; circulo(ctx, bx - 8, by - 6, 16); ctx.fill();
+    ctx.fillStyle = pal.vulcao > 0.5 ? '#a06a58' : '#4f8550'; circulo(ctx, bx - 8, by - 6, 16); ctx.fill();
   }
   if (o.fase === 'aviso') desenharAviso(o.lado < 0 ? 40 : LARG - 40, Y(o.y) - 10 >= 0 ? o.y : o.y, true);
 }
@@ -1164,20 +1150,20 @@ function textoContorno(t, x, y, tam, cor, contorno = '#3a2a1a', alinh = 'left') 
   ctx.lineJoin = 'round'; ctx.lineWidth = tam * 0.22; ctx.strokeStyle = contorno; ctx.strokeText(t, x, y);
   ctx.fillStyle = cor; ctx.fillText(t, x, y);
 }
-let FONTE = '"Comic Sans MS", "Chalkboard SE", "Trebuchet MS", sans-serif';
+let FONTE = '"Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif';
 function desenharHUD() {
   const u = clamp(Math.min(cssW / 560, cssH / 600), 0.72, 1.25);
   const x0 = 12 + (window.visualViewport ? 0 : 0), y0 = 12;
-  ctx.fillStyle = 'rgba(255,255,255,.75)';
+  ctx.fillStyle = 'rgba(20,26,32,.6)';
   caminhoRet(ctx, x0, y0, 178 * u, 128 * u, 18 * u); ctx.fill();
   for (let i = 0; i < CONFIG.vidas; i++) {
     const cx = x0 + 28 * u + i * 40 * u, cy = y0 + 28 * u;
     caminhoCoracao(ctx, cx, cy, 13 * u);
-    ctx.fillStyle = i < vidas ? '#ff4f6b' : '#d8d8d8'; ctx.fill();
+    ctx.fillStyle = i < vidas ? '#c0473a' : '#555'; ctx.fill();
     ctx.lineWidth = 2.5 * u; ctx.strokeStyle = CONTORNO; ctx.stroke();
     if (i < vidas) { ctx.fillStyle = 'rgba(255,255,255,.7)'; circulo(ctx, cx - 6 * u, cy - 6 * u, 3 * u); ctx.fill(); }
   }
-  desenharOvo(ctx, x0 + 26 * u, y0 + 68 * u, '#ff8fab', 0, false, 0.75 * u);
+  desenharOvo(ctx, x0 + 26 * u, y0 + 68 * u, '#e9dcc0', 0, false, 0.75 * u);
   textoContorno(String(ovos), x0 + 48 * u, y0 + 68 * u, 26 * u, '#fff');
   // altura (montanha)
   ctx.save(); ctx.translate(x0 + 120 * u, y0 + 68 * u); ctx.scale(u, u);
@@ -1187,7 +1173,7 @@ function desenharHUD() {
   const m = Math.floor((jogador ? jogador.y : 0) / PX);
   textoContorno(m + ' m', x0 + 136 * u, y0 + 68 * u, 22 * u, '#fff');
   const f = jogador ? faseDe(jogador.y) : 0;
-  textoContorno('Fase ' + (f + 1) + ': ' + CONFIG.fases[f].nome, x0 + 12 * u, y0 + 106 * u, 18 * u, ['#6bcb77', '#ff9f43', '#7ad7f0'][f]);
+  textoContorno('Fase ' + (f + 1) + ': ' + CONFIG.fases[f].nome, x0 + 12 * u, y0 + 106 * u, 18 * u, ['#8fbf7a', '#e0915a', '#9fc6dc'][f]);
   // estrela de proteção
   if (jogador && jogador.estrela > 0) {
     const ex = x0 + 20 * u, ey = y0 + 150 * u;
@@ -1200,14 +1186,14 @@ function desenharHUD() {
   const bx = cssW - 26, bTop = 110, bBot = cssH - (ehToque ? alturaControles() + 30 : 40);
   if (bBot - bTop > 140 && jogador) {
     ctx.fillStyle = 'rgba(255,255,255,.7)'; caminhoRet(ctx, bx - 8, bTop, 16, bBot - bTop, 8); ctx.fill();
-    const cores = ['#6bcb77', '#ff9f43', '#7ad7f0'];
+    const cores = ['#8fbf7a', '#e0915a', '#9fc6dc'];
     for (let i = 0; i < 3; i++) {
       const a = bBot - (bBot - bTop) * (i / 3), b = bBot - (bBot - bTop) * ((i + 1) / 3);
       ctx.fillStyle = cores[i]; ctx.globalAlpha = 0.6; ctx.fillRect(bx - 4, b + 2, 8, a - b - 4); ctx.globalAlpha = 1;
     }
     for (const bd of bandeiras) {
       const yy = bBot - (bBot - bTop) * (bd.y / TOPO);
-      ctx.fillStyle = bd.ok ? '#ff4f6b' : '#999'; ctx.beginPath(); ctx.moveTo(bx - 14, yy - 6); ctx.lineTo(bx - 4, yy); ctx.lineTo(bx - 14, yy + 6); ctx.fill();
+      ctx.fillStyle = bd.ok ? '#c0473a' : '#999'; ctx.beginPath(); ctx.moveTo(bx - 14, yy - 6); ctx.lineTo(bx - 4, yy); ctx.lineTo(bx - 14, yy + 6); ctx.fill();
     }
     const yy = bBot - (bBot - bTop) * clamp(jogador.y / TOPO, 0, 1);
     ctx.fillStyle = '#f2c79b'; ctx.strokeStyle = CONTORNO; ctx.lineWidth = 2; circulo(ctx, bx, yy, 9); ctx.fill(); ctx.stroke();
@@ -1217,11 +1203,11 @@ function desenharHUD() {
   // mensagem
   if (mensagem) {
     const k = mensagem.vida / mensagem.dur;
-    const pop = k > 0.85 ? 1 + (k - 0.85) * 3 : 1;
+    const pop = k > 0.9 ? 1 + (k - 0.9) * 1.2 : 1;
     ctx.save(); ctx.globalAlpha = Math.min(1, mensagem.vida / 0.3);
     ctx.translate(cssW / 2, cssH * 0.26); ctx.scale(pop, pop);
-    const tam = Math.min((mensagem.grande ? 54 : 40) * u, cssW / (mensagem.texto.length * 0.6));
-    textoContorno(mensagem.texto, 0, 0, tam, '#fff', mensagem.cor, 'center');
+    const tam = Math.min((mensagem.grande ? 44 : 30) * u, cssW / (mensagem.texto.length * 0.6));
+    textoContorno(mensagem.texto, 0, 0, tam, '#f3ead8', 'rgba(20,20,20,.85)', 'center');
     ctx.restore();
   }
 }
@@ -1261,7 +1247,7 @@ function iniciar() {
   iniciarAudio(); som.clique();
   novoJogo(); estado = 'jogando'; mostrarTela(null);
   document.body.classList.add('jogando');
-  mostrarMensagem('Fase 1: Floresta!', '#36c26a', 2.4, true);
+  mostrarMensagem('Fase 1: Floresta', '#36c26a', 2, true);
 }
 function pausar() {
   if (estado !== 'jogando') return;
@@ -1290,7 +1276,7 @@ function continuar() {
   obstaculos = []; graca = 3; reiniciarTimers();
   camY = j.y - offsetCamera(); faseAtualIdx = faseDe(j.y);
   estado = 'jogando'; mostrarTela(null); document.body.classList.add('jogando');
-  mostrarMensagem('Vamos lá, Gui!', '#36c26a', 1.8);
+  mostrarMensagem('De volta à bandeira', '#36c26a', 1.5);
 }
 function mostrarVitoria() {
   const novoOvos = ovos > recOvosInicio && recOvosInicio > 0;
@@ -1379,9 +1365,9 @@ function desenharMinis() {
     c.width = 52 * r; c.height = 52 * r;
     const k = c.getContext('2d'); k.setTransform(r, 0, 0, r, 0, 0); k.clearRect(0, 0, 52, 52);
     const d = c.dataset.desenho;
-    if (d === 'ovo') desenharOvo(k, 26, 26, '#7ad7f0', 0, false, 1.05);
+    if (d === 'ovo') desenharOvo(k, 26, 26, '#9fb8c4', 0, false, 1.05);
     else if (d === 'dourado') desenharOvo(k, 26, 27, '#ffd000', 0.5, true, 0.9);
-    else if (d === 'ptero') { k.save(); k.translate(26, 32); k.scale(0.48, 0.48); desenharPtero(k, -6, 0, 1, 0.2, '#a77bea'); k.restore(); }
+    else if (d === 'ptero') { k.save(); k.translate(26, 32); k.scale(0.48, 0.48); desenharPtero(k, -6, 0, 1, 0.2, '#6d7f8c'); k.restore(); }
     else if (d === 'coco') desenharPedra(k, 26, 26, 0.3, true);
   }
 }
@@ -1389,12 +1375,10 @@ function desenharDinoMenu() {
   const r = Math.min(window.devicePixelRatio || 1, 2);
   if (dinoCanvas.width !== 250 * r) { dinoCanvas.width = 250 * r; dinoCanvas.height = 170 * r; }
   dctx.setTransform(r, 0, 0, r, 0, 0); dctx.clearRect(0, 0, 250, 170);
-  dctx.fillStyle = 'rgba(0,0,0,.12)'; elipse(dctx, 120, 160, 70, 9); dctx.fill();
-  const pulo = Math.abs(Math.sin(tempo * 3.2)) * 16;
-  desenharDino(dctx, 112, 158, 1.15, '#7fd36b', '#e4f8b8', '#ff9f43', tempo, pulo);
-  desenharOvo(dctx, 212, 140, '#ff8fab', tempo, false, 0.9);
-  dctx.fillStyle = '#ffd93d'; caminhoEstrela(dctx, 30, 30, 10, tempo); dctx.fill();
-  dctx.fillStyle = '#ff9ff3'; caminhoEstrela(dctx, 220, 40, 8, -tempo); dctx.fill();
+  dctx.fillStyle = 'rgba(0,0,0,.3)'; elipse(dctx, 120, 160, 70, 9); dctx.fill();
+  const pulo = Math.abs(Math.sin(tempo * 2)) * 5;
+  desenharDino(dctx, 112, 158, 1.15, '#6f9a5a', '#c9d6a0', '#b5793f', tempo, pulo);
+  desenharOvo(dctx, 212, 140, '#e9dcc0', tempo, false, 0.9);
 }
 
 /* ===================== Laço principal ===================== */
