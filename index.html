@@ -55,6 +55,13 @@
     border-radius: 999px; font-weight: 900; font-size: clamp(14px, 2.8vw, 20px); text-transform: uppercase; letter-spacing: 1px;
   }
   .escondido { display: none !important; }
+  .cartas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin: 8px 0 12px; }
+  .carta { width: min(28vw, 170px); padding: 12px 8px; border-radius: 16px; border: 2px solid rgba(255,255,255,.15); cursor: pointer;
+    background: linear-gradient(180deg, #34425a, #222c3e); box-shadow: 0 5px 0 #121926; color: #fff; font-family: var(--f); touch-action: manipulation; }
+  .carta:active { transform: translateY(3px); box-shadow: 0 2px 0 #121926; }
+  .carta.sel { border-color: var(--acento); box-shadow: 0 5px 0 #121926, 0 0 22px rgba(242,165,65,.5); }
+  .carta canvas { width: 100%; aspect-ratio: 1; display: block; }
+  .carta .n { font-size: clamp(16px, 3vw, 22px); font-weight: 900; margin-top: 6px; text-transform: uppercase; letter-spacing: 1px; }
   .foto { width: min(16vw, 17vh, 140px); height: min(16vw, 17vh, 140px); border-radius: 50%; object-fit: cover; border: 5px solid #f7c04a; box-shadow: 0 0 0 3px rgba(0,0,0,.35), 0 0 30px rgba(247,192,74,.55); display: block; margin: 0 auto 8px; background: #8fd0ff; }
   .foto.peq { width: 74px; height: 74px; border-width: 4px; }
   @keyframes flutuar { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
@@ -183,6 +190,14 @@
   </div>
 </div>
 
+<div id="telaPersonagem" class="tela escuro">
+  <div class="painel" style="max-width:640px">
+    <div class="titulo-tela">Quem vai escalar?</div>
+    <div id="cartasPers" class="cartas"></div>
+    <button id="btnPersVoltar" class="btn">Voltar</button>
+  </div>
+</div>
+
 <div id="telaMapa" class="tela escuro">
   <div class="painel">
     <div class="titulo-tela">Escolha o paredão</div>
@@ -214,8 +229,8 @@
 
 <div id="telaConcluida" class="tela escuro">
   <div class="painel" style="max-width:520px">
-    <img class="foto peq" src="gui.jpg" alt="" onerror="this.style.display='none'">
-    <div class="titulo-tela">Mandou bem, Guilherme!</div>
+    <canvas id="cRet" class="foto peq" width="160" height="160"></canvas>
+    <div id="cTitulo" class="titulo-tela">Mandou bem!</div>
     <div id="cNome" class="linha"></div>
     <div id="cOuros" class="ovos-grandes" style="margin:10px 0"></div>
     <div id="cTempo" class="linha"></div>
@@ -229,8 +244,8 @@
 
 <div id="telaFinal" class="tela">
   <div class="painel" style="max-width:560px">
-    <img class="foto anim" src="gui.jpg" alt="" onerror="this.style.display='none'">
-    <div class="titulo-tela">Parabéns, Gui!<br>Você chegou ao topo!</div>
+    <canvas id="fRet" class="foto anim" width="160" height="160"></canvas>
+    <div id="fTitulo" class="titulo-tela">Parabéns, Gui!<br>Você chegou ao topo!</div>
     <div id="fInfo" class="linha"></div>
     <div id="fOuros" class="linha"></div>
     <div id="fRecorde" class="destaque escondido">Novo recorde!</div><br>
@@ -301,14 +316,14 @@ function estrela(c, x, y, r, rot) {
 /* ===================== Foto do Gui ===================== */
 const FOTO = new Image(); let fotoOk = false;
 FOTO.onload = () => { fotoOk = true; }; FOTO.src = 'gui.jpg';
-function retratoGui(c, x, y, r) {
+function retratoGui(c, x, y, r, id = persId) {
   c.save();
   c.fillStyle = 'rgba(0,0,0,.35)'; circ(c, x + r * .08, y + r * .12, r * 1.12); c.fill();
   const ga = c.createLinearGradient(x, y - r, x, y + r); ga.addColorStop(0, '#ffe08a'); ga.addColorStop(1, '#e8962a');
   c.fillStyle = ga; circ(c, x, y, r * 1.12); c.fill();
   c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.clip();
-  if (fotoOk) c.drawImage(FOTO, x - r, y - r, r * 2, r * 2);
-  else { c.fillStyle = '#8fd0ff'; c.fillRect(x - r, y - r, r * 2, r * 2); desenharCabecaGui(c, x, y + r * .1, r * .8, 1); }
+  if (id === 'gui' && fotoOk) c.drawImage(FOTO, x - r, y - r, r * 2, r * 2);
+  else { c.fillStyle = id === 'rafaela' ? '#ffd6ec' : id === 'lucas' ? '#bfe8ff' : '#8fd0ff'; c.fillRect(x - r, y - r, r * 2, r * 2); desenharCabecaGui(c, x - r * .05, y + r * .22, r * .62, 1, PERSONAGENS[id]); }
   c.fillStyle = 'rgba(255,255,255,.25)'; elipse(c, x - r * .3, y - r * .6, r * .55, r * .22, -.4); c.fill();
   c.restore();
 }
@@ -941,6 +956,8 @@ function concluirFase() {
 function mostrarConcluida() {
   if (nivelIdx === NIVEIS.length - 1) { mostrarFinal(); return; }
   const d = dadosFase(nivel.id);
+  document.getElementById('cTitulo').textContent = 'Mandou bem, ' + GC.nomeCompleto + '!';
+  desenharRetratoCanvas(document.getElementById('cRet'));
   document.getElementById('cNome').textContent = nivel.id + ' · ' + nivel.nome;
   document.getElementById('cOuros').innerHTML = E.ouros.map(g => '<i class="' + (g.pego ? 'on' : '') + '"></i>').join('');
   document.getElementById('cTempo').textContent = 'Tempo ' + formatarTempo(tempoFase) + '   ·   melhor ' + formatarTempo(d.tempo);
@@ -951,6 +968,8 @@ function mostrarConcluida() {
 function mostrarFinal() {
   let ouros = 0, filhotes = 0;
   for (const n of NIVEIS) { const d = dadosFase(n.id); ouros += d.ouro.filter(Boolean).length; if (d.feito) filhotes++; }
+  document.getElementById('fTitulo').innerHTML = 'Parabéns, ' + GC.nome + '!<br>Você chegou ao topo!';
+  desenharRetratoCanvas(document.getElementById('fRet'));
   document.getElementById('fInfo').textContent = 'Filhotes resgatados: ' + filhotes + ' / ' + NIVEIS.length;
   document.getElementById('fOuros').textContent = 'Ovos dourados: ' + ouros + ' / ' + (NIVEIS.length * 3) + (ouros < NIVEIS.length * 3 ? ' — ainda há ovos escondidos!' : ' — todos!');
   document.getElementById('fRecorde').classList.toggle('escondido', !recordeFeito);
@@ -1366,25 +1385,40 @@ function membro(c, x, y, a1, l1, a2, l2, w, corM) {
   c.strokeStyle = corM; c.lineWidth = w; c.beginPath(); c.moveTo(x, y); c.lineTo(kx, ky); c.lineTo(fx, fy); c.stroke();
   return [fx, fy, a1 - a2];
 }
-const GC = { pele: '#f4cdaa', peleS: '#d9a07c', cabelo: '#3e2718', cabeloL: '#6e4a32', camisa: '#e3262b', camisaS: '#a3121a', calca: '#3d5f9e', tenis: '#f6f6f8', linha: '#2a1c14' };
-function desenharCabecaGui(c, x, y, r, dir = 1) {
+const PERSONAGENS = {
+  gui: { nome: 'Gui', nomeCompleto: 'Guilherme', estilo: 'lado', pele: '#f4cdaa', peleS: '#d9a07c', cabelo: '#3e2718', cabeloL: '#6e4a32', camisa: '#e3262b', camisaS: '#a3121a', calca: '#3d5f9e', tenis: '#f6f6f8', jato: '#ff8a2a', linha: '#2a1c14' },
+  lucas: { nome: 'Lucas', nomeCompleto: 'Lucas', estilo: 'espetado', pele: '#efc39c', peleS: '#cf9670', cabelo: '#1c1410', cabeloL: '#3e3028', camisa: '#2f74d8', camisaS: '#1b4a9a', calca: '#3c5a40', tenis: '#f6f6f8', jato: '#2fd0a0', linha: '#2a1c14' },
+  rafaela: { nome: 'Rafaela', nomeCompleto: 'Rafaela', estilo: 'rabo', pele: '#f6d2b2', peleS: '#dca784', cabelo: '#5a3420', cabeloL: '#8f5d3a', camisa: '#9b59d6', camisaS: '#6a3aa0', calca: '#2e3a5a', tenis: '#ffffff', jato: '#ff6fae', laco: '#ff6fae', linha: '#2a1c14' }
+};
+let persId = PERSONAGENS[lerLS('gui_dino_pers')] ? lerLS('gui_dino_pers') : 'gui';
+let GC = PERSONAGENS[persId];
+function desenharCabecaGui(c, x, y, r, dir = 1, P = GC) {
   c.save(); c.translate(x, y); c.scale(dir, 1);
-  const L = GC.linha;
+  if (P.estilo === 'rabo') {
+    const bal = Math.sin(tempoGlobal * 3) * r * .08;
+    const rabo = (k) => { c.beginPath(); c.moveTo(-r * .55, -r * .75); c.bezierCurveTo(-r * 1.5 * k, -r * .9, -r * 1.75 * k, r * .1 + bal, -r * 1.35 * k, r * .75 + bal); c.bezierCurveTo(-r * 1.2, r * .2, -r * 1.05, -r * .2, -r * .8, -r * .2); c.closePath(); };
+    c.fillStyle = P.linha; rabo(1.06); c.fill();
+    const gr = c.createLinearGradient(-r * 1.6, 0, -r * .6, 0); gr.addColorStop(0, P.cabelo); gr.addColorStop(1, P.cabeloL);
+    c.fillStyle = gr; rabo(1); c.fill();
+    c.fillStyle = P.linha; circ(c, -r * .88, -r * .5, r * .2); c.fill(); c.fillStyle = P.laco; circ(c, -r * .88, -r * .5, r * .15); c.fill();
+    c.fillStyle = P.linha; elipse(c, -r * .45, r * .2, r * .62, r * .7); c.fill(); c.fillStyle = P.cabelo; elipse(c, -r * .45, r * .2, r * .56, r * .64); c.fill();
+  }
+  const L = P.linha;
   // contorno e pele
   c.fillStyle = L; elipse(c, 0, 0, r * 1.06, r * 1.02); c.fill();
   const gp = c.createRadialGradient(r * .35, -r * .35, r * .1, 0, 0, r * 1.05);
-  gp.addColorStop(0, '#ffe2c8'); gp.addColorStop(.6, GC.pele); gp.addColorStop(1, GC.peleS);
+  gp.addColorStop(0, '#ffe2c8'); gp.addColorStop(.6, P.pele); gp.addColorStop(1, P.peleS);
   c.fillStyle = gp; elipse(c, 0, 0, r * .98, r * .95); c.fill();
   // orelha
   c.fillStyle = L; elipse(c, -r * .74, r * .1, r * .19, r * .26); c.fill();
-  c.fillStyle = GC.pele; elipse(c, -r * .74, r * .1, r * .14, r * .21); c.fill();
+  c.fillStyle = P.pele; elipse(c, -r * .74, r * .1, r * .14, r * .21); c.fill();
   c.fillStyle = 'rgba(170,100,70,.45)'; elipse(c, -r * .72, r * .12, r * .06, r * .11); c.fill();
   // cabelo: laterais mais baixas e topete penteado para a frente
-  c.fillStyle = GC.cabeloL; c.globalAlpha = .75;
+  if (P.estilo === 'lado') { c.fillStyle = P.cabeloL; c.globalAlpha = .75;
   c.beginPath(); c.moveTo(-r * .98, r * .05); c.quadraticCurveTo(-r * .95, -r * .55, -r * .5, -r * .62); c.lineTo(-r * .2, -r * .3); c.quadraticCurveTo(-r * .55, -r * .2, -r * .62, r * .02); c.closePath(); c.fill();
-  c.globalAlpha = 1;
+  c.globalAlpha = 1; }
   const gc = c.createLinearGradient(0, -r * 1.25, 0, -r * .2);
-  gc.addColorStop(0, GC.cabeloL); gc.addColorStop(1, GC.cabelo);
+  gc.addColorStop(0, P.cabeloL); gc.addColorStop(1, P.cabelo);
   c.fillStyle = L;
   const cabelo = (k) => {
     c.beginPath();
@@ -1396,6 +1430,13 @@ function desenharCabecaGui(c, x, y, r, dir = 1) {
     c.quadraticCurveTo(-r * .45, -r * .55, -r * .6, -r * .3);
     c.closePath();
   };
+  if (P.estilo === 'espetado') {
+    const pontas = [[-r * .8, -r * .75, -r * 1.2, -r * 1.05], [-r * .45, -r * 1.0, -r * .8, -r * 1.38], [-r * .05, -r * 1.12, -r * .4, -r * 1.5], [r * .35, -r * 1.1, r * .05, -r * 1.48], [r * .72, -r * .9, r * .55, -r * 1.3]];
+    for (const k of [1.08, 1]) {
+      c.fillStyle = k > 1 ? L : gc;
+      for (const [bx, by, tx, ty] of pontas) { c.beginPath(); c.moveTo(bx - r * .3 * k, by + r * .25); c.quadraticCurveTo(bx - r * .1, by - r * .15, tx - (k > 1 ? r * .04 : 0), ty - (k > 1 ? r * .05 : 0)); c.quadraticCurveTo(bx + r * .15, by - r * .05, bx + r * .34 * k, by + r * .25); c.closePath(); c.fill(); }
+    }
+  }
   cabelo(1.06); c.fill();
   c.fillStyle = gc; cabelo(1); c.fill();
   // mechas
@@ -1404,7 +1445,7 @@ function desenharCabecaGui(c, x, y, r, dir = 1) {
   // brilho do cabelo
   c.fillStyle = 'rgba(255,255,255,.28)'; elipse(c, -r * .15, -r * .95, r * .45, r * .12, -.15); c.fill();
   // sobrancelhas
-  c.strokeStyle = GC.cabelo; c.lineWidth = r * .1; c.lineCap = 'round';
+  c.strokeStyle = P.cabelo; c.lineWidth = r * .1; c.lineCap = 'round';
   c.beginPath(); c.moveTo(r * .02, -r * .3); c.quadraticCurveTo(r * .18, -r * .38, r * .34, -r * .3); c.stroke();
   c.beginPath(); c.moveTo(r * .5, -r * .3); c.quadraticCurveTo(r * .68, -r * .38, r * .85, -r * .28); c.stroke();
   // olhos grandes castanhos
@@ -1414,6 +1455,10 @@ function desenharCabecaGui(c, x, y, r, dir = 1) {
     c.fillStyle = '#1a0d06'; circ(c, ex + er * .15, r * .03, er * .36); c.fill();
     c.fillStyle = '#fff'; circ(c, ex + er * .38, -r * .1, er * .22); c.fill();
     c.strokeStyle = L; c.lineWidth = r * .05; c.beginPath(); c.ellipse(ex, -r * .02, er * .85, er * 1.05, 0, Math.PI * 1.1, Math.PI * 1.9); c.stroke();
+  }
+  if (P.estilo === 'rabo') {
+    c.strokeStyle = L; c.lineWidth = r * .06;
+    for (const ex of [r * .2 + r * .15, r * .66 + r * .17]) { c.beginPath(); c.moveTo(ex, -r * .18); c.lineTo(ex + r * .12, -r * .28); c.stroke(); }
   }
   // nariz e sorriso de canto
   c.fillStyle = 'rgba(170,100,70,.35)'; elipse(c, r * .78, r * .3, r * .08, r * .05); c.fill();
@@ -1466,7 +1511,7 @@ function desenharGui(p) {
   c.fillStyle = L; retR(c, -6.4, -10.6, 4.4, 6.6, 1.8); c.fill();
   const gj = c.createLinearGradient(-6, 0, -2.4, 0); gj.addColorStop(0, '#c9d2de'); gj.addColorStop(.5, '#ffffff'); gj.addColorStop(1, '#dfe6ef');
   c.fillStyle = gj; retR(c, -6, -10.2, 3.6, 5.8, 1.5); c.fill();
-  c.fillStyle = '#ff8a2a'; c.fillRect(-6, -8, 3.6, .9);
+  c.fillStyle = GC.jato; c.fillRect(-6, -8, 3.6, .9);
   c.fillStyle = '#5b6470'; retR(c, -5.7, -4.7, 1.3, 1, .3); c.fill(); retR(c, -4.1, -4.7, 1.3, 1, .3); c.fill();
   c.fillStyle = 'rgba(255,255,255,.8)'; elipse(c, -5, -9.2, .5, 1.1); c.fill();
   if (p.chama > 0 || p.jato) {
@@ -1480,7 +1525,7 @@ function desenharGui(p) {
   }
   // tronco: camisa polo vermelha
   c.fillStyle = L; retR(c, -3.4, -10.3, 6.8, 5.9, 2.2); c.fill();
-  const gt = c.createLinearGradient(-3, -10, 3, -4); gt.addColorStop(0, '#ff5a50'); gt.addColorStop(.5, GC.camisa); gt.addColorStop(1, GC.camisaS);
+  const gt = c.createLinearGradient(-3, -10, 3, -4); gt.addColorStop(0, cor(GC.camisa, .3)); gt.addColorStop(.5, GC.camisa); gt.addColorStop(1, GC.camisaS);
   c.fillStyle = gt; retR(c, -3, -9.9, 6, 5.2, 1.9); c.fill();
   c.fillStyle = GC.calca; retR(c, -3, -5.6, 6, 1.3, .5); c.fill();
   // gola e botões
@@ -1852,7 +1897,7 @@ function atualizarParticulas(dt) {
 }
 
 /* ===================== Telas ===================== */
-const TELAS = ['telaTitulo', 'telaMapa', 'telaPausa', 'telaFim', 'telaConcluida', 'telaFinal'];
+const TELAS = ['telaTitulo', 'telaPersonagem', 'telaMapa', 'telaPausa', 'telaFim', 'telaConcluida', 'telaFinal'];
 function mostrarTela(id) { for (const t of TELAS) document.getElementById(t).classList.toggle('ativa', t === id); }
 function abrirMapa() {
   estado = 'mapa'; document.body.classList.remove('jogando'); soltarToque(); musicaAtual = -1;
@@ -1885,8 +1930,27 @@ function continuarDoCheckpoint() {
 }
 function soltarToque() { for (const k of Object.keys(toque)) toque[k] = false; document.querySelectorAll('.bt').forEach(e => e.classList.remove('ativo')); }
 const clique = (id, fn) => document.getElementById(id).addEventListener('click', e => { e.currentTarget.blur(); fn(); });
-clique('btnJogar', () => { iniciarAudio(); som.clique(); abrirMapa(); });
-clique('btnMapaVoltar', () => { estado = 'titulo'; carregarNivel(0, true); mostrarTela('telaTitulo'); });
+function desenharRetratoCanvas(cv, id = persId) {
+  const c = cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height);
+  retratoGui(c, cv.width / 2, cv.height / 2, cv.width * .42, id);
+}
+function abrirPersonagens() {
+  estado = 'mapa'; document.body.classList.remove('jogando');
+  const cont = document.getElementById('cartasPers'); cont.innerHTML = '';
+  for (const id of Object.keys(PERSONAGENS)) {
+    const bt = document.createElement('button'); bt.className = 'carta' + (id === persId ? ' sel' : '');
+    const cv = document.createElement('canvas'); cv.width = 240; cv.height = 240;
+    const nome = document.createElement('div'); nome.className = 'n'; nome.textContent = PERSONAGENS[id].nome;
+    bt.appendChild(cv); bt.appendChild(nome); cont.appendChild(bt);
+    desenharRetratoCanvas(cv, id);
+    bt.addEventListener('click', () => { persId = id; GC = PERSONAGENS[id]; salvarLS('gui_dino_pers', id); som.clique(); abrirMapa(); });
+  }
+  mostrarTela('telaPersonagem');
+  if (!fotoOk) FOTO.addEventListener('load', () => { const cvs = cont.querySelectorAll('canvas'); if (cvs[0]) desenharRetratoCanvas(cvs[0], 'gui'); }, { once: true });
+}
+clique('btnJogar', () => { iniciarAudio(); som.clique(); abrirPersonagens(); });
+clique('btnPersVoltar', () => { estado = 'titulo'; carregarNivel(0, true); mostrarTela('telaTitulo'); });
+clique('btnMapaVoltar', abrirPersonagens);
 clique('btnContinuar', despausar);
 clique('btnReiniciar', () => jogarFase(nivelIdx));
 clique('btnPausaMapa', abrirMapa);
@@ -1921,7 +1985,7 @@ window.addEventListener('keydown', e => {
   if (TECLAS_JOGO.includes(e.code)) e.preventDefault();
   iniciarAudio();
   if (!e.repeat) {
-    if (estado === 'titulo' && (e.code === 'Enter' || e.code === 'Space')) { abrirMapa(); return; }
+    if (estado === 'titulo' && (e.code === 'Enter' || e.code === 'Space')) { abrirPersonagens(); return; }
     if (estado === 'mapa' && e.code === 'Enter') { jogarFase(Math.min(progresso.liberadas, NIVEIS.length) - 1); return; }
     if (estado === 'pausado' && ['Enter', 'Escape', 'KeyP'].includes(e.code)) { despausar(); return; }
     if (estado === 'fim' && e.code === 'Enter') { continuarDoCheckpoint(); return; }
